@@ -48,33 +48,33 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   return (
-    <div className="bg-white dark:bg-slate-950">
+    <div className="bg-white dark:bg-slate-900">
       <article className="max-w-3xl mx-auto px-6 sm:px-8 py-14 sm:py-20">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 dark:text-sky-400 hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline"
         >
           <span aria-hidden="true">&lt;-</span>
           <span>Back to all posts</span>
         </Link>
 
-        <header className="mt-6 pb-8 border-b border-slate-200/80 dark:border-slate-800/80">
-          <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
+        <header className="mt-6 pb-8 border-b border-gray-200/80 dark:border-slate-800">
+          <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400">
             <time dateTime={post.date}>{formatPostDate(post.date)}</time>
             <span aria-hidden="true">/</span>
             <span>{post.readingTime}</span>
           </div>
 
-          <h1 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100 leading-tight">
+          <h1 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white leading-tight">
             {post.title}
           </h1>
 
           {post.tags.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-1.5">
+            <div className="mt-5 flex flex-wrap gap-2">
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center rounded-md bg-slate-100 dark:bg-slate-800/80 px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:text-slate-300"
+                  className="inline-flex items-center rounded-full bg-primary-100 text-primary-800 dark:bg-primary-900/40 dark:text-primary-300 px-3 py-1 text-xs font-medium"
                 >
                   {tag}
                 </span>
@@ -84,21 +84,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </header>
 
         <div
-          className="prose prose-slate dark:prose-invert max-w-none mt-8 prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-blue-700 dark:prose-a:text-sky-400 prose-a:no-underline hover:prose-a:underline prose-code:before:content-none prose-code:after:content-none prose-pre:rounded-lg prose-pre:border prose-pre:border-slate-200 dark:prose-pre:border-slate-800"
+          className="prose prose-slate dark:prose-invert max-w-none mt-8 prose-headings:font-bold prose-headings:tracking-tight prose-a:text-primary-600 dark:prose-a:text-primary-400 prose-a:no-underline hover:prose-a:underline prose-code:before:content-none prose-code:after:content-none prose-pre:rounded-xl prose-pre:border prose-pre:border-gray-200 dark:prose-pre:border-slate-700"
           dangerouslySetInnerHTML={{ __html: post.contentHtml }}
         />
 
-        <footer className="mt-12 pt-8 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between text-sm">
+        <footer className="mt-12 pt-8 border-t border-gray-200/80 dark:border-slate-800 flex items-center justify-between text-sm">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-1.5 font-medium text-blue-700 dark:text-sky-400 hover:underline"
+            className="inline-flex items-center gap-1.5 font-semibold text-primary-600 dark:text-primary-400 hover:underline"
           >
             <span aria-hidden="true">&lt;-</span>
             <span>All blog posts</span>
           </Link>
           <Link
             href="/"
-            className="font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+            className="font-medium text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
           >
             Home
           </Link>

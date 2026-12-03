@@ -38,23 +38,23 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="bg-white dark:bg-slate-950 py-14 sm:py-18"
+      className="bg-white dark:bg-slate-900 py-16 sm:py-20"
     >
-      <div className="max-w-5xl mx-auto px-6 sm:px-8">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        <div className="max-w-2xl mx-auto text-center">
+          <h2 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
             Projects
           </h2>
-          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-3 text-base text-gray-600 dark:text-gray-400">
             Selected work in multi-agent workflows, cloud data platforms, machine learning, and open source.
           </p>
         </div>
 
-        {/* Filter Bar */}
+        {/* Centered Filter Bar */}
         <div
           role="group"
           aria-label="Filter projects by category"
-          className="mt-6 flex flex-wrap gap-2"
+          className="mt-8 flex flex-wrap justify-center gap-2.5"
         >
           {PROJECT_CATEGORIES.map((category) => {
             const isActive = selectedCategory === category;
@@ -64,10 +64,10 @@ export function ProjectsSection() {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setSelectedCategory(category)}
-                className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium border transition-colors cursor-pointer ${
+                className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium border transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? "bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100"
-                    : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-900 dark:hover:text-slate-100"
+                    ? "bg-gradient-to-r from-primary-600 to-secondary-600 text-white border-transparent shadow-md"
+                    : "bg-white dark:bg-slate-800/80 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-slate-700 hover:border-primary-300 dark:hover:border-primary-600 hover:text-primary-600 dark:hover:text-primary-400"
                 }`}
               >
                 {category}
@@ -76,15 +76,15 @@ export function ProjectsSection() {
           })}
         </div>
 
-        {/* Project Cards Grid */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {/* 3-Column Elevated Cards Grid */}
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project) => (
             <article
               key={project.id}
-              className="flex flex-col rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-5 transition-colors hover:border-slate-300 dark:hover:border-slate-700"
+              className="group flex flex-col rounded-2xl bg-white dark:bg-slate-800/80 ring-1 ring-gray-900/5 dark:ring-white/10 shadow-md hover:shadow-xl hover:shadow-primary-500/10 hover:-translate-y-1 transition-all duration-300 p-6"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-blue-700 dark:text-sky-400">
+                <span className="inline-flex items-center rounded-full bg-primary-100 text-primary-800 dark:bg-primary-900/40 dark:text-primary-300 px-3 py-0.5 text-xs font-medium">
                   {project.category}
                 </span>
 
@@ -95,27 +95,28 @@ export function ProjectsSection() {
                     rel="noopener noreferrer"
                     aria-label={`View ${project.title} on GitHub`}
                     title="View on GitHub"
-                    className="text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-900/70 px-3 py-1 text-xs font-medium text-gray-700 dark:text-gray-200 hover:border-primary-400 dark:hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                   >
-                    <GitHubIcon className="h-4 w-4" />
+                    <GitHubIcon className="h-3.5 w-3.5" />
+                    <span>GitHub</span>
                   </a>
                 )}
               </div>
 
-              <h3 className="mt-2 text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+              <h3 className="mt-3.5 text-lg font-bold tracking-tight text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors leading-snug">
                 {project.title}
               </h3>
 
-              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300 flex-1">
+              <p className="mt-2.5 text-sm leading-relaxed text-gray-600 dark:text-gray-300 flex-1">
                 {project.summary}
               </p>
 
               {project.tags.length > 0 && (
-                <div className="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-1.5">
+                <div className="mt-5 pt-4 border-t border-gray-100 dark:border-slate-700/70 flex flex-wrap gap-1.5">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 text-xs font-medium text-slate-600 dark:text-slate-300"
+                      className="inline-flex items-center rounded-full bg-gray-100 dark:bg-slate-900/80 border border-gray-200/70 dark:border-slate-700/70 px-2.5 py-0.5 text-xs font-medium text-gray-700 dark:text-gray-300"
                     >
                       {tag}
                     </span>

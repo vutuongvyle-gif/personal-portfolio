@@ -15,7 +15,7 @@ export function Avatar({ src, alt, initials, hasImage }: AvatarProps) {
 
   if (showImage) {
     return (
-      <div className="h-40 w-40 sm:h-44 sm:w-44 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 shadow-xs shrink-0">
+      <div className="w-[200px] h-[200px] rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-2xl bg-slate-100 dark:bg-slate-800 shrink-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
@@ -31,7 +31,7 @@ export function Avatar({ src, alt, initials, hasImage }: AvatarProps) {
     <div
       role="img"
       aria-label={alt}
-      className="h-40 w-40 sm:h-44 sm:w-44 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-4xl font-semibold tracking-tight select-none shrink-0"
+      className="w-[200px] h-[200px] rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-2xl bg-gradient-to-br from-primary-100 to-secondary-100 dark:from-slate-800 dark:to-slate-700 text-primary-700 dark:text-primary-300 text-5xl font-bold tracking-tight flex items-center justify-center select-none shrink-0"
     >
       {initials}
     </div>

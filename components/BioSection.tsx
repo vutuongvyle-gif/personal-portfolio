@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import Link from "next/link";
 import { profile } from "@/data/profile";
 import { Avatar } from "@/components/Avatar";
 
@@ -51,6 +52,24 @@ function MapPinIcon({ className }: { className?: string }) {
   );
 }
 
+function UserIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <circle cx="12" cy="8" r="4" />
+      <path d="M5 20a7 7 0 0 1 14 0" />
+    </svg>
+  );
+}
+
 function GraduationCapIcon({ className }: { className?: string }) {
   return (
     <svg
@@ -65,6 +84,24 @@ function GraduationCapIcon({ className }: { className?: string }) {
     >
       <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
       <path d="M6 12v5c0 1.657 2.686 3 6 3s6-1.343 6-3v-5" />
+    </svg>
+  );
+}
+
+function CompassIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <circle cx="12" cy="12" r="9" />
+      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
     </svg>
   );
 }
@@ -87,9 +124,47 @@ function AwardIcon({ className }: { className?: string }) {
   );
 }
 
+function DownloadIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12 3v12m0 0-4-4m4 4 4-4" />
+      <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+    </svg>
+  );
+}
+
+function ArrowRightIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M5 12h14m-6-6 6 6-6 6" />
+    </svg>
+  );
+}
+
 export function BioSection() {
   const hasImage = fs.existsSync(
     path.join(process.cwd(), "public", "avatar.jpg")
+  );
+  const hasResume = fs.existsSync(
+    path.join(process.cwd(), "public", "resume.pdf")
   );
   const allowedSocials = profile.socials.filter(
     (s) => s.name === "GitHub" || s.name === "LinkedIn"
@@ -98,12 +173,25 @@ export function BioSection() {
   return (
     <section
       id="bio"
-      className="bg-white dark:bg-slate-950 py-14 sm:py-20"
+      className="relative isolate overflow-hidden bg-white dark:bg-slate-900"
     >
-      <div className="max-w-5xl mx-auto px-6 sm:px-8">
+      {/* Ambient HugoBlox gradient mesh */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-primary-500/20 via-transparent to-secondary-500/20 dark:from-primary-500/15 dark:to-secondary-500/15"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary-500/20 dark:bg-primary-500/15 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary-500/20 dark:bg-secondary-500/15 rounded-full blur-3xl" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-14 sm:py-20 lg:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
           {/* Left Profile Column */}
-          <div className="md:col-span-4 flex flex-col items-center text-center">
+          <div className="md:col-span-4 flex flex-col items-center text-center space-y-6">
             <Avatar
               src={profile.avatarPath}
               alt={profile.name}
@@ -111,22 +199,24 @@ export function BioSection() {
               hasImage={hasImage}
             />
 
-            <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mt-5">
-              {profile.name}
-            </h1>
-            <p className="text-base font-medium text-slate-700 dark:text-slate-300 mt-1">
-              {profile.role}
-            </p>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
-              {profile.organization}
-            </p>
-            <p className="inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400 mt-1">
-              <MapPinIcon className="h-3.5 w-3.5 shrink-0" />
-              <span>{profile.location}</span>
-            </p>
+            <div className="space-y-2">
+              <h1 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white leading-tight tracking-tight">
+                {profile.name}
+              </h1>
+              <p className="text-xl sm:text-2xl font-semibold text-primary-600 dark:text-primary-400">
+                {profile.role}
+              </p>
+              <p className="text-base sm:text-lg text-gray-700 dark:text-gray-300">
+                {profile.organization}
+              </p>
+              <p className="inline-flex items-center justify-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 pt-0.5">
+                <MapPinIcon className="h-4 w-4 shrink-0" />
+                <span>{profile.location}</span>
+              </p>
+            </div>
 
-            {/* Social Icons: GitHub & LinkedIn only */}
-            <div className="mt-5 flex items-center justify-center gap-3">
+            {/* Social Icons: STRICTLY GitHub & LinkedIn only */}
+            <div className="flex items-center justify-center gap-4">
               {allowedSocials.map((social) => (
                 <a
                   key={social.name}
@@ -135,7 +225,7 @@ export function BioSection() {
                   rel="noopener noreferrer"
                   aria-label={social.name}
                   title={social.name}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-blue-300 dark:hover:border-sky-700 hover:text-blue-700 dark:hover:text-sky-400 transition-colors"
+                  className="w-12 h-12 flex items-center justify-center rounded-full bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-300 shadow-md hover:shadow-xl hover:text-primary-600 dark:hover:text-primary-400 hover:scale-110 hover:-translate-y-1 transition-all duration-300 border border-gray-200 dark:border-slate-700"
                 >
                   {social.name === "GitHub" ? (
                     <GitHubIcon className="h-5 w-5" />
@@ -147,83 +237,140 @@ export function BioSection() {
             </div>
           </div>
 
-          {/* Right Bio, Interests, Education & Certifications Column */}
-          <div className="md:col-span-8">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-              About Me
-            </h2>
-            <p className="mt-4 text-base leading-7 text-slate-600 dark:text-slate-300">
-              {profile.about}
-            </p>
-
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-8">
-              {/* Interests */}
-              <div>
-                <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                  Interests
-                </h3>
-                <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-600 dark:text-slate-300 list-disc pl-5 marker:text-slate-400 dark:marker:text-slate-500">
-                  {profile.interests.map((interest) => (
-                    <li key={interest}>{interest}</li>
-                  ))}
-                </ul>
+          {/* Right Bio, Education & Interests Column */}
+          <div className="md:col-span-8 space-y-12">
+            {/* About Me */}
+            <div>
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center text-primary-600 dark:text-primary-400 shrink-0">
+                  <UserIcon className="h-6 w-6" />
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white tracking-tight">
+                  About Me
+                </h2>
               </div>
 
-              {/* Education & Certifications */}
-              <div>
-                <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+              <p className="mt-5 text-base sm:text-lg leading-relaxed text-gray-700 dark:text-gray-200">
+                {profile.about}
+              </p>
+
+              <div className="mt-7">
+                {hasResume ? (
+                  <a
+                    href="/resume.pdf"
+                    download
+                    className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-primary-600 to-secondary-600 hover:from-primary-700 hover:to-secondary-700 text-white font-semibold text-base rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all duration-300"
+                  >
+                    <DownloadIcon className="h-5 w-5" />
+                    <span>Download CV</span>
+                  </a>
+                ) : (
+                  <Link
+                    href="/#projects"
+                    className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-primary-600 to-secondary-600 hover:from-primary-700 hover:to-secondary-700 text-white font-semibold text-base rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all duration-300"
+                  >
+                    <span>View Projects</span>
+                    <ArrowRightIcon className="h-5 w-5" />
+                  </Link>
+                )}
+              </div>
+            </div>
+
+            {/* Education & Certifications */}
+            <div>
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center text-primary-600 dark:text-primary-400 shrink-0">
+                  <GraduationCapIcon className="h-6 w-6" />
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white tracking-tight">
                   Education
-                </h3>
-                <ul className="mt-3 space-y-4">
-                  {profile.education.map((edu) => (
-                    <li key={edu.degree} className="flex items-start gap-3">
-                      <GraduationCapIcon className="h-5 w-5 text-slate-500 dark:text-slate-400 mt-0.5 shrink-0" />
-                      <div className="text-sm leading-6">
-                        <p className="font-semibold text-slate-900 dark:text-slate-100">
+                </h2>
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {profile.education.map((edu) => (
+                  <div
+                    key={edu.degree}
+                    className="group bg-gradient-to-br from-white/95 to-primary-50/40 dark:from-slate-800/90 dark:to-primary-900/20 rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300 border border-gray-200/70 dark:border-slate-700/70 hover:border-primary-200 dark:hover:border-primary-700 backdrop-blur-md"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-primary-100 dark:border-slate-700 shadow-xs flex items-center justify-center text-primary-600 dark:text-primary-400 shrink-0">
+                        <GraduationCapIcon className="h-5 w-5" />
+                      </div>
+                      <div className="min-w-0 space-y-1">
+                        <h3 className="text-base font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors leading-snug">
                           {edu.degree}
+                        </h3>
+                        <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                          {edu.institution}
                         </p>
-                        <p className="text-slate-600 dark:text-slate-400">
-                          {edu.institution} ({edu.period})
+                        <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
+                          {edu.period}
                         </p>
                         {edu.details && (
-                          <p className="mt-0.5 text-slate-600 dark:text-slate-300">
+                          <p className="pt-1 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
                             {edu.details}
                           </p>
                         )}
                         {edu.link && (
-                          <a
-                            href={edu.link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="mt-0.5 inline-flex items-center gap-1 text-blue-700 dark:text-sky-400 hover:underline font-medium"
-                          >
-                            <span>{edu.link.label}</span>
-                            <span aria-hidden="true">-&gt;</span>
-                          </a>
+                          <div className="pt-1">
+                            <a
+                              href={edu.link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline"
+                            >
+                              <span>{edu.link.label}</span>
+                              <span aria-hidden="true">-&gt;</span>
+                            </a>
+                          </div>
                         )}
                       </div>
-                    </li>
-                  ))}
-                </ul>
-
-                {profile.certifications.length > 0 && (
-                  <div className="mt-6 pt-5 border-t border-slate-200/80 dark:border-slate-800/80">
-                    <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                      Certifications
-                    </h3>
-                    <ul className="mt-3 space-y-2">
-                      {profile.certifications.map((cert) => (
-                        <li
-                          key={cert}
-                          className="flex items-start gap-2.5 text-sm leading-6 text-slate-600 dark:text-slate-300"
-                        >
-                          <AwardIcon className="h-4 w-4 text-slate-500 dark:text-slate-400 mt-1 shrink-0" />
-                          <span>{cert}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    </div>
                   </div>
-                )}
+                ))}
+              </div>
+
+              {profile.certifications.length > 0 && (
+                <div className="mt-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">
+                    Certifications
+                  </h3>
+                  <div className="flex flex-wrap gap-3">
+                    {profile.certifications.map((cert) => (
+                      <div
+                        key={cert}
+                        className="inline-flex items-center gap-2 rounded-xl border border-gray-200/80 dark:border-slate-700/80 bg-white/85 dark:bg-slate-800/80 px-4 py-2 text-sm font-medium text-gray-800 dark:text-gray-200 shadow-xs backdrop-blur-sm"
+                      >
+                        <AwardIcon className="h-4 w-4 text-primary-600 dark:text-primary-400 shrink-0" />
+                        <span>{cert}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Interests */}
+            <div>
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center text-primary-600 dark:text-primary-400 shrink-0">
+                  <CompassIcon className="h-6 w-6" />
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white tracking-tight">
+                  Interests
+                </h2>
+              </div>
+
+              <div className="mt-5 flex flex-wrap gap-3">
+                {profile.interests.map((interest) => (
+                  <span
+                    key={interest}
+                    className="inline-block bg-primary-50 dark:bg-slate-800 text-primary-800 dark:text-primary-200 text-sm sm:text-base font-medium px-4 py-2 rounded-full border border-primary-200/60 dark:border-primary-800/50 hover:bg-primary-100 dark:hover:bg-primary-500/20 transition-colors"
+                  >
+                    {interest}
+                  </span>
+                ))}
               </div>
             </div>
           </div>

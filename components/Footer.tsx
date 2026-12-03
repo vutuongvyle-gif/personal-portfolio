@@ -2,12 +2,12 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-950">
-      <div className="max-w-5xl mx-auto px-6 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500 dark:text-slate-400">
+    <footer className="bg-gray-100 dark:bg-slate-950/70 border-t border-gray-200/80 dark:border-slate-800">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-8 flex flex-col items-center justify-center gap-2 text-center text-sm text-gray-600 dark:text-slate-400">
         <p>&copy; {year} Serena Le. Auckland, New Zealand.</p>
         <a
           href="#top"
-          className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400 transition-colors"
+          className="inline-flex items-center gap-1.5 text-gray-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
         >
           <span>Back to top</span>
           <svg

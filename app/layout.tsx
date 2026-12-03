@@ -7,7 +7,7 @@ import { Navbar } from "@/components/Navbar";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 
-const SITE_URL = "https://serenale.vercel.app";
+const SITE_URL = "https://serenavyle.vercel.app";
 const SITE_DESCRIPTION =
   "Personal portfolio of Serena Le, Data & AI Engineer at Fletcher Building (PlaceMakers) in Auckland, New Zealand. AI platforms, multi-agent systems, cloud data engineering, and applied machine learning.";
 
@@ -55,7 +55,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body
         id="top"
-        className="min-h-screen flex flex-col bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-blue-100 dark:selection:bg-blue-900/50"
+        className="min-h-screen flex flex-col bg-white text-gray-900 dark:bg-slate-900 dark:text-slate-50 antialiased selection:bg-primary-100 dark:selection:bg-primary-900/50"
       >
         <ThemeProvider>
           <Navbar />
